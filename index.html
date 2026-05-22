@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeggieHub | Brutalism Food UI</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+    <!-- NAVBAR -->
+    <nav>
+
+        <div class="menu-icon" onclick="toggleSidebar()">
+            ☰
+        </div>
+
+        <h1>VEGGIEHUB</h1>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="SEARCH FOOD..." />
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#hero">HOME</a>
+            </li>
+
+            <li>
+                <a href="#menu">MENU</a>
+            </li>
+
+            <li>
+                <a href="#cart">
+                    CART 🛒 <span id="cart-count">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#history">ORDERS</a>
+            </li>
+
+            <li>
+                <button id="theme-toggle">🌙</button>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- SIDEBAR -->
+
+    <div id="sidebar" class="sidebar">
+
+        <a href="javascript:void(0)" class="closebtn" onclick="toggleSidebar()">×</a>
+
+        <a href="#hero" onclick="toggleSidebar()">HOME</a>
+
+        <a href="#menu" onclick="toggleSidebar()">MENU</a>
+
+        <a href="#cart" onclick="toggleSidebar()">CART</a>
+
+        <a href="#history" onclick="toggleSidebar()">ORDERS</a>
+
+    </div>
+
+    <!-- HERO -->
+
+    <section class="hero" id="hero">
+
+        <div class="hero-content">
+
+            <h2>
+                FRESH.<br />
+                LOUD.<br />
+                VEG.
+            </h2>
+
+            <p>
+                Brutalist Veg Food Experience
+            </p>
+
+            <button
+                class="order-btn"
+                onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})"
+            >
+                ORDER NOW
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MENU -->
+
+    <section class="container" id="menu">
+
+        <h2 class="food-title">
+            POPULAR FOODS
+        </h2>
+
+        <!-- FILTERS -->
+
+        <div class="filter-buttons">
+
+            <button class="active" onclick="filterFood('all')">
+                ALL
+            </button>
+
+            <button onclick="filterFood('burger')">
+                BURGER
+            </button>
+
+            <button onclick="filterFood('pizza')">
+                PIZZA
+            </button>
+
+            <button onclick="filterFood('biryani')">
+                BIRYANI
+            </button>
+
+            <button onclick="filterFood('pasta')">
+                PASTA
+            </button>
+
+        </div>
+
+        <!-- FOOD GRID -->
+
+        <div class="food-grid">
+
+            <!-- BURGER -->
+
+            <div class="food-card burger">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000"
+                    alt="Burger"
+                />
+
+                <div class="food-content">
+
+                    <h3>Paneer Burger</h3>
+
+                    <p>Cheesy spicy paneer burger</p>
+
+                    <span class="price">
+                        ₹120
+                    </span>
+
+                    <div class="card-footer">
+
+                        <button onclick="addToCart('Paneer Burger',120)">
+                            ADD
+                        </button>
+
+                        <button class="fav-btn" onclick="toggleFav(this)">
+                            ❤️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PIZZA -->
+
+            <div class="food-card pizza">
+
+                <img
+                    src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?q=80&w=1000"
+                    alt="Pizza"
+                />
+
+                <div class="food-content">
+
+                    <h3>Veg Pizza</h3>
+
+                    <p>Loaded cheese pizza</p>
+
+                    <span class="price">
+                        ₹250
+                    </span>
+
+                    <div class="card-footer">
+
+                        <button onclick="addToCart('Veg Pizza',250)">
+                            ADD
+                        </button>
+
+                        <button class="fav-btn" onclick="toggleFav(this)">
+                            ❤️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BIRYANI -->
+
+            <div class="food-card biryani">
+
+                <img
+                    src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=1000"
+                    alt="Biryani"
+                />
+
+                <div class="food-content">
+
+                    <h3>Veg Biryani</h3>
+
+                    <p>Hyderabadi dum biryani</p>
+
+                    <span class="price">
+                        ₹180
+                    </span>
+
+                    <div class="card-footer">
+
+                        <button onclick="addToCart('Veg Biryani',180)">
+                            ADD
+                        </button>
+
+                        <button class="fav-btn" onclick="toggleFav(this)">
+                            ❤️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PASTA -->
+
+            <div class="food-card pasta">
+
+                <img
+                    src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?q=80&w=1000"
+                    alt="Pasta"
+                />
+
+                <div class="food-content">
+
+                    <h3>Creamy Pasta</h3>
+
+                    <p>Rich creamy white sauce pasta</p>
+
+                    <span class="price">
+                        ₹160
+                    </span>
+
+                    <div class="card-footer">
+
+                        <button onclick="addToCart('Creamy Pasta',160)">
+                            ADD
+                        </button>
+
+                        <button class="fav-btn" onclick="toggleFav(this)">
+                            ❤️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CART -->
+
+    <section class="container" id="cart">
+
+        <div class="cart-card">
+
+            <h2>
+                YOUR CART 🛒
+            </h2>
+
+            <div id="cart-items">
+
+                <p class="empty-cart">
+                    Cart is Empty
+                </p>
+
+            </div>
+
+            <div class="total-section">
+
+                <h3>
+                    TOTAL :
+                    ₹<span id="total">0</span>
+                </h3>
+
+            </div>
+
+            <!-- FORM -->
+
+            <div class="checkout-form">
+
+                <input
+                    type="text"
+                    id="address"
+                    placeholder="ENTER DELIVERY ADDRESS"
+                />
+
+                <select id="payment">
+
+                    <option>
+                        Cash on Delivery
+                    </option>
+
+                    <option>
+                        UPI
+                    </option>
+
+                    <option>
+                        Credit Card
+                    </option>
+
+                </select>
+
+                <div class="cart-actions">
+
+                    <button class="checkout-btn" onclick="checkout()">
+                        CHECKOUT
+                    </button>
+
+                    <button class="clear-cart" onclick="clearCart()">
+                        CLEAR
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="container" id="history">
+
+        <h2 class="food-title">
+            ORDER HISTORY
+        </h2>
+
+        <div id="history-list">
+
+            <p class="empty-msg">
+                No orders yet.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 VEGGIEHUB • BRUTALIST FOOD EXPERIENCE
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
